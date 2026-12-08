@@ -21,7 +21,7 @@ const services: ServiceItem[] = [
     description:
       'Tailored software systems engineered around your exact business workflows, operational rules, and long-term growth goals.',
     highlights: ['Bespoke Enterprise Portals', 'Workflow & Process Automation'],
-    image: '/images/services/custom-software.jpg',
+    image: '/images/software.jpg',
     alt: 'Custom enterprise software solution workspace',
     href: '#contact',
   },
@@ -31,7 +31,7 @@ const services: ServiceItem[] = [
     description:
       'Fast, responsive corporate websites, customer portals, and web platforms designed to build trust and drive conversions.',
     highlights: ['Corporate & Brand Websites', 'Custom E-Commerce & Web Portals'],
-    image: '/images/services/web-development.jpg',
+    image: '/images/website.jpg',
     alt: 'Modern web platform displayed across screens',
     href: '#contact',
   },
@@ -41,7 +41,7 @@ const services: ServiceItem[] = [
     description:
       'Intuitive, high-performing iOS and Android applications that keep your brand accessible to customers on the move.',
     highlights: ['iOS & Android Applications', 'Seamless Customer Experiences'],
-    image: '/images/services/mobile-development.jpg',
+    image: '/images/mobile.jpg',
     alt: 'Mobile application experience on a smartphone',
     href: '#contact',
   },
@@ -51,7 +51,7 @@ const services: ServiceItem[] = [
     description:
       'Scalable, resilient cloud environments structured for high availability, security, and smooth expansion as demand grows.',
     highlights: ['High-Availability Cloud Setup', 'Security & Data Resilience'],
-    image: '/images/services/cloud-infrastructure.jpg',
+    image: '/images/cloud-infra.jpg',
     alt: 'Scalable cloud infrastructure and operations environment',
     href: '#contact',
   },
@@ -61,7 +61,7 @@ const services: ServiceItem[] = [
     description:
       'Clear, brand-aligned user interfaces and seamless product experiences crafted to make complex journeys feel effortless.',
     highlights: ['Brand & Interface Systems', 'User Experience & Prototyping'],
-    image: '/images/services/product-design.jpg',
+    image: '/images/product-design.jpg',
     alt: 'Product design and user experience planning session',
     href: '#contact',
   },
@@ -71,20 +71,20 @@ const services: ServiceItem[] = [
     description:
       'Streamlined release pipelines, automated testing, and reliable system monitoring that keep deployments fast and predictable.',
     highlights: ['Automated Release Pipelines', 'Continuous Performance Monitoring'],
-    image: '/images/services/devops.jpg',
+    image: '/images/devops.jpg',
     alt: 'Automated delivery and continuous system operations',
     href: '#contact',
   },
-  {
-    number: '07',
-    title: 'AI Solutions',
-    description:
-      'Practical artificial intelligence workflows, smart assistants, and automation tools built to save time and sharpen decision-making.',
-    highlights: ['Intelligent Business Assistants', 'Smart Operational Automation'],
-    image: '/images/services/ai-solutions.jpg',
-    alt: 'Intelligent automation and AI-driven business tools',
-    href: '#contact',
-  },
+  // {
+  //   number: '07',
+  //   title: 'AI Solutions',
+  //   description:
+  //     'Practical artificial intelligence workflows, smart assistants, and automation tools built to save time and sharpen decision-making.',
+  //   highlights: ['Intelligent Business Assistants', 'Smart Operational Automation'],
+  //   image: '/images/services/ai-solutions.jpg',
+  //   alt: 'Intelligent automation and AI-driven business tools',
+  //   href: '#contact',
+  // },
 ];
 
 export default function ServicesSection() {

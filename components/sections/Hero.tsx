@@ -10,7 +10,7 @@ export default function SevenrosesCorporateHero() {
       {/* Full-Bleed Unsplash Background Picture */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=2000&q=85"
+          src="../public/images/engineering.jpg"
           alt="Modern corporate executive office environment"
           fill
           priority
