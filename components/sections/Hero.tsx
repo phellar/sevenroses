@@ -1,65 +1,111 @@
-'use client';
+import Image from "next/image";
+import Button from "@/components/ui/Button";
+import { PETAL_LOWER, PETAL_UPPER } from "@/components/ui/Mark";
 
-import React from 'react';
-import Image from 'next/image';
-import { ArrowUpRight } from 'lucide-react';
+const petals = [
+  {
+    clip: "petal-tl",
+    src: "/images/teammate.jpg",
+    alt: "The team working together on laptops around a table",
+    box: "left-0 top-0 h-[36%] w-[46%]",
+    position: "object-[60%_35%]",
+    vars: { "--from-x": "-40%", "--from-y": "-30%", "--from-r": "-14deg", "--part-x": "-7%", "--part-y": "-5%", "--delay": "150ms" },
+  },
+  {
+    clip: "petal-tr",
+    src: "/images/engineering-2000.jpg",
+    alt: "An engineer writing code across several screens",
+    box: "right-0 top-0 h-[36%] w-[46%]",
+    position: "object-center",
+    vars: { "--from-x": "40%", "--from-y": "-30%", "--from-r": "14deg", "--part-x": "7%", "--part-y": "-5%", "--delay": "240ms" },
+  },
+  {
+    clip: "petal-bl",
+    src: "/images/mobile.jpg",
+    alt: "A hand holding a phone with a mobile app open",
+    box: "bottom-0 left-0 h-[63%] w-[46%]",
+    position: "object-[45%_50%]",
+    vars: { "--from-x": "-40%", "--from-y": "30%", "--from-r": "14deg", "--part-x": "-7%", "--part-y": "5%", "--delay": "330ms" },
+  },
+  {
+    clip: "petal-br",
+    src: "/images/product-design.jpg",
+    alt: "A tablet with a data dashboard",
+    box: "bottom-0 right-0 h-[63%] w-[46%]",
+    position: "object-[60%_40%]",
+    vars: { "--from-x": "40%", "--from-y": "30%", "--from-r": "-14deg", "--part-x": "7%", "--part-y": "5%", "--delay": "420ms" },
+  },
+];
 
-export default function SevenrosesCorporateHero() {
+const S = 1 / 900;
+
+export default function Hero() {
   return (
-    <section className="relative min-h-[82vh] lg:min-h-[88vh] flex items-center bg-[#0B0D10] text-white overflow-hidden">
-      {/* Full-Bleed Unsplash Background Picture */}
-      <div className="absolute inset-0 z-0">
-        <Image
-          src="../public/images/engineering.jpg"
-          alt="Modern corporate executive office environment"
-          fill
-          priority
-          unoptimized
-          className="object-cover object-right sm:object-center"
-        />
+    <section className="on-dark overflow-clip bg-navy text-white">
+      <svg width="0" height="0" className="absolute" aria-hidden="true">
+        <defs>
+          {[
+            ["petal-tl", PETAL_UPPER, `scale(${S})`],
+            ["petal-bl", PETAL_LOWER, `scale(${S})`],
+            ["petal-tr", PETAL_UPPER, `translate(1 0) scale(${-S} ${S})`],
+            ["petal-br", PETAL_LOWER, `translate(1 0) scale(${-S} ${S})`],
+          ].map(([id, d, transform]) => (
+            <clipPath key={id} id={id} clipPathUnits="objectBoundingBox">
+              <path d={d} transform={transform} />
+            </clipPath>
+          ))}
+        </defs>
+      </svg>
 
-        {/* Deeper Dark Overlay on Left Text Area, Fading Clear on Right */}
-        <div
-          className="absolute inset-0 bg-gradient-to-r from-[#0B0D10]/95 via-[#0B0D10]/75 to-[#0B0D10]/15"
-          aria-hidden="true"
-        />
-      </div>
-
-      {/* Left-Aligned, Vertically Centered Content */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-20 lg:py-28">
-        <div className="max-w-2xl space-y-6">
-          {/* Tagline in Brand Secondary Blue (#7557DE) */}
-          
-
-          {/* Main Heading */}
-          <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-bold tracking-[-0.025em] leading-[1.12] text-white">
-            Digital solutions built to elevate ambitious brands.
+      <div className="shell grid items-center gap-14 pb-20 pt-32 lg:min-h-[min(100svh,56rem)] lg:grid-cols-[1.15fr_1fr] lg:gap-10 lg:pb-16 lg:pt-28">
+        <div>
+          <h1 className="enter text-display">
+            Better technology.
+            <br />
+            Greater possibilities.
           </h1>
-
-          {/* Clean Body Copy */}
-          <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-xl">
-            We partner with forward-thinking companies and institutions across 
-            Nigeria to design, build, and scale custom web platforms, mobile 
-            applications, and enterprise software that drive measurable growth.
+          <p
+            className="enter mt-7 max-w-xl text-lead text-white/75"
+            style={{ "--delay": "120ms" } as React.CSSProperties}
+          >
+            From custom software to enterprise applications, we build reliable digital solutions that help
+            businesses innovate, operate and scale.
           </p>
-
-          {/* Action Buttons */}
-          <div className="flex flex-wrap items-center gap-4 pt-3">
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 bg-[#102C54] text-white font-medium px-7 py-4 rounded-lg hover:bg-[#0B1F3D] border border-white/15 transition-colors text-sm shadow-sm"
-            >
-              <span>Schedule a Consultation</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
-
-            <a
-              href="#case-studies"
-              className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm text-white border border-white/25 font-medium px-7 py-4 rounded-lg hover:bg-white hover:text-[#102C54] transition-colors text-sm"
-            >
-              <span>Explore Our Work</span>
-            </a>
+          <div
+            className="enter mt-9 flex flex-wrap gap-3"
+            style={{ "--delay": "220ms" } as React.CSSProperties}
+          >
+            <Button href="/contact" arrow>
+              Schedule a consultation
+            </Button>
+            <Button href="/case-studies" variant="ghost">
+              Explore our work
+            </Button>
           </div>
+        </div>
+
+        {/* The logo mark, assembled from photographs. It parts slightly as the page scrolls. */}
+        <div className="relative mx-auto aspect-square w-full max-w-[34rem]">
+          {petals.map((petal) => (
+            <div
+              key={petal.clip}
+              className="petal-scroll pointer-events-none absolute inset-0"
+              style={petal.vars as React.CSSProperties}
+            >
+              <div className="petal absolute inset-0" style={{ clipPath: `url(#${petal.clip})` }}>
+                <div className={`absolute ${petal.box}`}>
+                  <Image
+                    src={petal.src}
+                    alt={petal.alt}
+                    fill
+                    loading="eager"
+                    sizes="(min-width: 1024px) 420px, 60vw"
+                    className={`object-cover ${petal.position}`}
+                  />
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

@@ -1,116 +1,78 @@
-import React from "react";
+import Image from "next/image";
 import Link from "next/link";
+import { navLinks, services, site } from "@/lib/data";
 
-const SEVENROSES_LINKS = [
-  { label: "About us", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "Case studies", href: "#case-studies" },
-  { label: "Testimonials", href: "#testimonials" },
-];
+const linkClass = "inline-block py-1.5 text-white/70 transition-colors duration-200 hover:text-white";
 
-const INFO_LINKS = [
-  { label: "Privacy policy", href: "#privacy" },
-  { label: "Terms of service", href: "#terms" },
-  { label: "Request callback", href: "#callback" },
-  { label: "Contact us", href: "#contact" },
-];
-
-const Footer = () => {
+export default function Footer() {
   return (
-    <footer
-      aria-labelledby="footer-brand-heading"
-      className="w-full bg-[#0B0D10] text-white"
-    >
-      <div className="mx-auto max-w-6xl px-6 pt-16 pb-10">
-        <div className="grid gap-12 pb-14 md:grid-cols-12">
-          {/* Brand, Summary & Office Block */}
-          <div className="space-y-6 md:col-span-6">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-3"
-              aria-label="Sevenroses Technology Home"
-            >
-              {/* Update filename to match your asset in public/images/ (e.g., .png, .svg, .webp) */}
-              <img
-                src="/images/sevenroses-logo.png"
-                alt="Sevenroses logo"
-                className="h-8 w-auto object-contain"
-              />
-              <span
-                id="footer-brand-heading"
-                className="font-heading text-xl font-bold tracking-tight text-white"
-              >
-                Sevenroses
-              </span>
+    <footer className="on-dark bg-ink text-white">
+      <div className="shell pb-8 pt-16 lg:pt-20">
+        <div className="grid gap-12 pb-14 sm:grid-cols-2 lg:grid-cols-[1.8fr_1fr_1fr_1.3fr]">
+          <div>
+            <Link href="/" className="inline-block" aria-label="Sevenroses Technology, home">
+              <Image src="/images/logo-light.png" alt="" width={700} height={146} sizes="200px" className="h-9 w-auto" />
             </Link>
-
-            <p className="max-w-md text-sm leading-relaxed text-white/75 sm:text-base">
-              Enterprise and digital solutions partner building dependable
-              software, web platforms, and scalable systems for organizations
-              and ambitious brands.
+            <p className="mt-6 max-w-xs leading-relaxed text-white/70">
+              We engineer software and deliver technology solutions that help businesses innovate, operate and grow.
             </p>
-
-            <div className="border-l-2 border-[#7557DE] pl-4">
-              <p className="font-heading text-xs font-bold uppercase tracking-[0.18em] text-[#9D85F0]">
-                Lagos Office
-              </p>
-              <address className="mt-2 not-italic text-sm leading-relaxed text-white/80">
-                Ipaja Road, Alimosho, Lagos, Nigeria.
-              </address>
-              <div className="mt-3 space-y-1 text-sm text-white/80">
-                <p>RC: 9847755</p>
-                <p>hello@sevenrosestech.com</p>
-              </div>
-            </div>
           </div>
 
-          {/* Two Clean Navigation Columns */}
-          <div className="grid gap-10 sm:grid-cols-2 md:col-span-6 md:justify-items-center">
-            <div>
-              <h3 className="font-heading text-xs font-bold uppercase tracking-[0.2em] text-white/90">
-                Sevenroses
-              </h3>
-              <ul className="mt-5 space-y-3.5 text-sm text-white/75">
-                {SEVENROSES_LINKS.map((item) => (
-                  <li key={item.label}>
-                    <Link
-                      href={item.href}
-                      className="transition-colors hover:text-white"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <nav aria-label="Company">
+            <h2 className="text-base tracking-normal">Company</h2>
+            <ul className="mt-4 text-[0.9375rem]">
+              {[...navLinks, { name: "Contact", href: "/contact" }].map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className={linkClass}>
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-            <div>
-              <h3 className="font-heading text-xs font-bold uppercase tracking-[0.2em] text-white/90">
-                Info
-              </h3>
-              <ul className="mt-5 space-y-3.5 text-sm text-white/75">
-                {INFO_LINKS.map((item) => (
-                  <li key={item.label}>
-                    <Link
-                      href={item.href}
-                      className="transition-colors hover:text-white"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <nav aria-label="Services">
+            <h2 className="text-base tracking-normal">Services</h2>
+            <ul className="mt-4 text-[0.9375rem]">
+              {services.map((s) => (
+                <li key={s.slug}>
+                  <Link href={`/services#${s.slug}`} className={linkClass}>
+                    {s.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div>
+            <h2 className="text-base tracking-normal">Our office</h2>
+            <address className="mt-4 text-[0.9375rem] not-italic leading-relaxed text-white/70">
+              {site.address.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
+              <a href={`mailto:${site.email}`} className={`${linkClass} mt-3 break-all`}>
+                {site.email}
+              </a>
+            </address>
           </div>
         </div>
 
-        {/* Bottom Copyright Line */}
-        <div className="border-t border-white/10 pt-6 text-xs text-white/60">
-          <p>© 2026 Sevenroses Technology. All rights reserved.</p>
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-white/15 pr-16 pt-6 text-sm text-white/60">
+          <p>
+            © {new Date().getFullYear()} {site.name}. All rights reserved.
+          </p>
+          <nav aria-label="Legal" className="flex gap-6">
+            <Link href="/privacy" className={linkClass}>
+              Privacy policy
+            </Link>
+            <Link href="/terms" className={linkClass}>
+              Terms of service
+            </Link>
+          </nav>
         </div>
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

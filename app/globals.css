@@ -5,18 +5,183 @@
   --font-heading: "Satoshi", var(--font-jakarta), system-ui, sans-serif;
 }
 
+@theme {
+  --color-navy: #102c54;
+  --color-navy-deep: #0b1f3d;
+  --color-violet: #7557de;
+  --color-violet-soft: #b3a2f5;
+  --color-ink: #0b0d10;
+  --color-muted: #525a68;
+  --color-mist: #f4f5fa;
+  --color-line: #e1e4ec;
+
+  /* One type scale for the whole site. */
+  --text-display: clamp(2.75rem, 1.6rem + 4.1vw, 5.25rem);
+  --text-display--line-height: 1.02;
+  --text-title: clamp(2.5rem, 1.7rem + 3.2vw, 4.25rem);
+  --text-title--line-height: 1.05;
+  --text-section: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+  --text-section--line-height: 1.1;
+  --text-card: clamp(1.375rem, 1.25rem + 0.5vw, 1.75rem);
+  --text-card--line-height: 1.2;
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --text-lead--line-height: 1.6;
+
+  --radius-card: 1.25rem;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
   body {
     font-family: var(--font-sans);
   }
 
   h1,
   h2,
-  h3,
-  h4,
-  h5,
-  h6 {
+  h3 {
     font-family: var(--font-heading);
-    letter-spacing: -0.025em;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-violet);
+    outline-offset: 3px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: #fff;
+  }
+
+  ::selection {
+    background: var(--color-violet);
+    color: #fff;
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+}
+
+@keyframes petal-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--from-x), var(--from-y)) rotate(var(--from-r));
+  }
+}
+
+@keyframes petal-part {
+  to {
+    transform: translate(var(--part-x), var(--part-y));
+  }
+}
+
+@keyframes settle {
+  from {
+    scale: 1.25;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateY(-5%) scale(1.12);
+  }
+  to {
+    transform: translateY(5%) scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Page-load entrance */
+  .enter {
+    animation: rise 0.9s var(--ease-out-expo) backwards;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  .petal {
+    animation: petal-in 1.3s var(--ease-out-expo) backwards;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  .petal img {
+    animation: settle 2.2s var(--ease-out-expo) backwards;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  /* Scroll-driven. Browsers without support simply show the content. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+
+    .drift {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+
+    .petal-scroll {
+      animation: petal-part linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90vh;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Dashes travel along the connectors in the case study diagrams. */
+.flow-line {
+  stroke-dasharray: 6 6;
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flow-line {
+    animation: flow 1.6s linear infinite;
   }
 }
