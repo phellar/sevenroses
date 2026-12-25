@@ -44,8 +44,8 @@ export default function AboutPage() {
               innovate, operate and grow.
             </p>
             <p className="reveal mt-4 text-lead text-muted">
-              Our work ranges from administrative systems for the public sector to marketplaces, and includes Milarii,
-              our own compliance platform.
+              Our work ranges from administrative systems for the public sector to marketplaces, and includes two
+              products of our own: Milarii for compliance and OmniTest for exams.
             </p>
           </div>
         </div>

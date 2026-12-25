@@ -114,7 +114,7 @@ export interface Project {
   /** Phone screenshot, 390 x 844 proportions. */
   mobile?: Screen;
   /** Cover drawing for projects without screenshots. */
-  diagram?: "delivery" | "command";
+  diagram?: "command";
   note?: string;
   url?: string;
   testimonialId?: string;
@@ -166,6 +166,54 @@ export const projects: Project[] = [
     url: "https://milarii.vercel.app",
   },
   {
+    slug: "lgea-ikorodu",
+    name: "LGEA Ikorodu",
+    sector: "Public education",
+    type: "Website and school portal",
+    description:
+      "The official website of the Local Government Education Authority in Ikorodu, Lagos, with searchable directories of its schools and vocational centres.",
+    overview: [
+      "LGEA Ikorodu looks after 69 public primary schools and 20 vocational centres. Its website gives parents, teachers and the public one place to find a school, follow the news and understand how the authority works.",
+      "School staff reach the separate administration portal from the same site.",
+    ],
+    featuresTitle: "What the site offers",
+    features: [
+      { title: "Searchable directories", text: "Visitors look up a school or vocational centre by name, location or administrative zone." },
+      { title: "News and notices", text: "Announcements, events and stories from across the division are published on the site." },
+      { title: "Clear structure", text: "Each administrative section has its own summary, so people know who handles what." },
+    ],
+    color: "#F6D365",
+    screens: [
+      {
+        src: "/images/case-studies/lgea-schools.webp",
+        alt: "Primary Schools Directory with a search box, a zone filter and school cards",
+        caption: "The directory of primary schools, with search and a filter for each zone.",
+      },
+      {
+        src: "/images/case-studies/lgea-home.webp",
+        alt: "LGEA Ikorodu home page with a search bar and figures for schools, centres and staff",
+        caption: "The home page puts search and the authority’s key figures first.",
+      },
+      {
+        src: "/images/case-studies/lgea-centres.webp",
+        alt: "Vocational Centres Directory with search and centre cards",
+        caption: "Vocational centres have a directory of their own.",
+      },
+      {
+        src: "/images/case-studies/lgea-sections.webp",
+        alt: "Administrative Sections page with a card for each department",
+        caption: "Each section’s responsibilities, in plain terms.",
+      },
+    ],
+    mobile: {
+      src: "/images/case-studies/lgea-mobile.webp",
+      alt: "The schools directory on a phone",
+      caption: "Finding a school on a phone.",
+    },
+    url: "https://lgeaikorodu.org.ng",
+    testimonialId: "school-portal",
+  },
+  {
     slug: "sore-adebisi",
     name: "Sore Adebisi",
     sector: "Digital commerce",
@@ -213,6 +261,99 @@ export const projects: Project[] = [
     testimonialId: "visual-identity",
   },
   {
+    slug: "vamoovego",
+    name: "VamooveGo",
+    sector: "Food technology",
+    type: "Marketplace",
+    description:
+      "A student-powered food ordering platform connecting student customers with student vendors and student riders for convenient ordering and delivery.",
+    overview: [
+      "VamooveGo is built around one idea: students can run the whole chain themselves. The people ordering, cooking and delivering all belong to the same community.",
+    ],
+    featuresTitle: "Three groups, one platform",
+    features: [
+      { title: "Student customers", text: "Browse vendors, open a menu and add meals to a cart, on a phone or a laptop." },
+      { title: "Student vendors", text: "Manage their menu, follow incoming orders and request payouts from one dashboard." },
+      { title: "Student riders", text: "Set themselves as available, then carry orders from the vendor to the customer." },
+    ],
+    color: "#7557DE",
+    screens: [
+      {
+        src: "/images/case-studies/vamoovego-home.webp",
+        alt: "VamooveGo home page with the headline Good Food, Delivered By Students beside a delivery rider",
+        caption: "The home page, with one way in for hungry students and one for new riders.",
+      },
+      {
+        src: "/images/case-studies/vamoovego-restaurants.webp",
+        alt: "Discover Restaurants page with a search box and cards for campus vendors",
+        caption: "Vendors on campus, each with an expected delivery time.",
+      },
+      {
+        src: "/images/case-studies/vamoovego-add-to-cart.webp",
+        alt: "Window for adding jollof rice and plantain to the cart, with price and quantity",
+        caption: "Choosing a quantity before adding a meal to the cart.",
+      },
+      {
+        src: "/images/case-studies/vamoovego-vendor-orders.webp",
+        alt: "Vendor orders table with items, prices, statuses and a button to mark orders completed",
+        caption: "The vendor’s order list, where finished orders are marked as completed.",
+      },
+    ],
+    mobile: {
+      src: "/images/case-studies/vamoovego-mobile.webp",
+      alt: "A vendor’s menu on a phone",
+      caption: "Browsing a vendor’s menu on a phone.",
+    },
+    note: "Screens show sample vendors, prices and orders.",
+  },
+  {
+    slug: "omnitest",
+    name: "OmniTest",
+    sector: "Education technology",
+    type: "In-house product",
+    description:
+      "Our own computer-based testing platform, where organisations set and supervise exams and candidates sit them online.",
+    overview: [
+      "OmniTest has two sides. Administrators prepare exams, register candidates and watch a sitting as it happens. Candidates confirm who they are with a photo, then work through a calm, timed exam screen.",
+    ],
+    featuresTitle: "How it works",
+    features: [
+      { title: "Photo check before the exam", text: "Candidates take a photo with their camera before they can start." },
+      { title: "A focused exam screen", text: "One question at a time, with the time left and every question number in view." },
+      { title: "Live supervision", text: "Supervisors see each candidate’s progress, connection and warnings during the exam." },
+      { title: "Exam management", text: "Organisations keep their exams, question bank and candidates in one place." },
+    ],
+    color: "#CDEFD8",
+    screens: [
+      {
+        src: "/images/case-studies/omnitest-exam.webp",
+        alt: "OmniTest exam screen with a multiple-choice question, a countdown and a question list",
+        caption: "The exam screen: one question, the time left and a way to move around.",
+      },
+      {
+        src: "/images/case-studies/omnitest-monitoring.webp",
+        alt: "Live monitoring screen with candidate cards, progress bars and an activity feed",
+        caption: "Live monitoring, with a feed of anything a supervisor should look at.",
+      },
+      {
+        src: "/images/case-studies/omnitest-dashboard.webp",
+        alt: "Admin dashboard with totals, recent exams and shortcuts",
+        caption: "The administrator’s overview of candidates and exams.",
+      },
+      {
+        src: "/images/case-studies/omnitest-exams.webp",
+        alt: "Exam list with status, duration, questions and candidates for each",
+        caption: "Every exam, from draft to completed.",
+      },
+    ],
+    mobile: {
+      src: "/images/case-studies/omnitest-mobile.webp",
+      alt: "An exam question on a phone",
+      caption: "The same exam on a phone.",
+    },
+    note: "Screens are from the product prototype and show sample data.",
+  },
+  {
     slug: "nigeria-police-force",
     name: "Nigeria Police Force",
     sector: "Public sector",
@@ -224,30 +365,76 @@ export const projects: Project[] = [
     ],
     featuresTitle: "What the system covers",
     features: [
-      { title: "Transfer records", text: "Divisions maintain the records of personnel who have been transferred." },
-      { title: "Area Command structure", text: "Built around the divisions that sit under a single Area Command." },
+      { title: "Transfer records", text: "Each record holds the officer’s rank, name, division and date of transfer." },
+      { title: "Division dashboards", text: "A division’s admin officer adds new records and sees the ones they have entered." },
+      { title: "Area Command view", text: "The command sees the transfers from all of its divisions in one table." },
     ],
     color: "#DCE4F5",
+    screens: [
+      {
+        src: "/images/case-studies/police-command.webp",
+        alt: "Area Command dashboard with transfer totals and a table of records from several divisions",
+        caption: "The Area Command’s view, with transfers from every division.",
+      },
+      {
+        src: "/images/case-studies/police-division.webp",
+        alt: "Division dashboard with a button to add a record and a table of transferred personnel",
+        caption: "A division’s dashboard, showing its own transfer records.",
+      },
+      {
+        src: "/images/case-studies/police-add.webp",
+        alt: "Form for a new transfer record with rank, full name, division and date",
+        caption: "Adding a transfer takes four details.",
+      },
+    ],
+    note: "Screens show sample officers and figures, not real records.",
     diagram: "command",
   },
   {
-    slug: "vamoovgo",
-    name: "VamoovGo",
-    sector: "Food technology",
-    type: "Marketplace",
+    slug: "afrik-tastybites",
+    name: "Afrik TastyBites",
+    sector: "Food and catering",
+    type: "Online store",
     description:
-      "A student-powered food ordering platform connecting student customers with student vendors and student riders for convenient ordering and delivery.",
+      "A website and online ordering experience for a West African food, cake and catering business in Belleville, Canada.",
     overview: [
-      "VamoovGo is built around one idea: students can run the whole chain themselves. The people ordering, cooking and delivering all belong to the same community.",
+      "Afrik TastyBites cooks Nigerian dishes, bakes cakes and caters for events in Ontario. The site lets its food do the talking, then takes customers from the menu to a paid order.",
     ],
-    featuresTitle: "Three groups, one platform",
+    featuresTitle: "What the site does",
     features: [
-      { title: "Student customers", text: "Order food from vendors in their own student community." },
-      { title: "Student vendors", text: "Sell to the students around them through the platform." },
-      { title: "Student riders", text: "Carry each order from the vendor to the customer." },
+      { title: "Services at a glance", text: "African dishes, cakes, small chops and catering are each shown with the business’s own photos." },
+      { title: "Cart and checkout", text: "Customers add dishes to a cart, give delivery details and pay by card on one page." },
+      { title: "Direct contact", text: "A WhatsApp button stays within reach for questions and event orders." },
     ],
-    color: "#7557DE",
-    diagram: "delivery",
+    color: "#F4DFC8",
+    screens: [
+      {
+        src: "/images/case-studies/afrik-taste.webp",
+        alt: "Red banner reading Crave the True Taste of Africa beside a plate of stew",
+        caption: "A bold invitation to order, in the brand’s own red.",
+      },
+      {
+        src: "/images/case-studies/afrik-home.webp",
+        alt: "Home page with the headline The Best Food, Cake and Pastry in Belleville",
+        caption: "The home page opens on what the business makes, and where.",
+      },
+      {
+        src: "/images/case-studies/afrik-services.webp",
+        alt: "Photo tiles for African dishes, cakes, small chops and catering",
+        caption: "Four services, shown through the food itself.",
+      },
+      {
+        src: "/images/case-studies/afrik-checkout.webp",
+        alt: "Checkout page with delivery details, card payment and an order summary",
+        caption: "Delivery, payment and the order on a single page.",
+      },
+    ],
+    mobile: {
+      src: "/images/case-studies/afrik-mobile.webp",
+      alt: "The home page on a phone",
+      caption: "The home page on a phone.",
+    },
+    note: "The order in the checkout screen is a sample.",
   },
 ];
 

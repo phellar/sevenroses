@@ -13,7 +13,7 @@ export default function CaseStudiesPage() {
     <>
       <PageHero
         title="Ideas turned into practical technology"
-        lead="Selected client projects, along with a product of our own."
+        lead="Selected client projects, along with two products of our own."
       />
       <section aria-label="Projects" className="bg-white py-16 lg:py-28">
         <h2 className="sr-only">Projects</h2>

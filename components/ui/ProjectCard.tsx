@@ -4,11 +4,11 @@ import type { Project } from "@/lib/data";
 import ProjectCover from "./ProjectCover";
 
 
-export default function ProjectCard({ project, className = "" }: { project: Project; className?: string }) {
+export default function ProjectCard({ project, className = "", tall = false }: { project: Project; className?: string; tall?: boolean }) {
   return (
     <article className={`reveal ${className}`}>
       <Link href={`/case-studies/${project.slug}`} className="group block rounded-card">
-        <ProjectCover project={project} className="h-72 sm:h-96" />
+        <ProjectCover project={project} className={tall ? "h-72 sm:h-96 lg:h-[36rem]" : "h-72 sm:h-96"} />
         <div className="mt-6 flex items-start justify-between gap-6">
           <div>
             <h3 className="text-card text-navy">{project.name}</h3>

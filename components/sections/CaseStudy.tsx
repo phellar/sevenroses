@@ -6,9 +6,18 @@ const spans = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7
 export function ProjectGrid() {
   return (
     <div className="grid gap-x-8 gap-y-14 lg:grid-cols-12 lg:gap-y-20">
-      {projects.map((project, i) => (
-        <ProjectCard key={project.slug} project={project} className={spans[i % spans.length]} />
-      ))}
+      {projects.map((project, i) => {
+        // An odd project at the end takes the whole width.
+        const alone = i === projects.length - 1 && i % 2 === 0;
+        return (
+          <ProjectCard
+            key={project.slug}
+            project={project}
+            tall={alone}
+            className={alone ? "lg:col-span-12" : spans[i % spans.length]}
+          />
+        );
+      })}
     </div>
   );
 }

@@ -28,6 +28,8 @@ export default async function CaseStudyPage({ params }: Props) {
   const project = projects[index];
   const next = projects[(index + 1) % projects.length];
   const [, ...screens] = project.screens ?? [];
+  // The first screen spans both columns, unless that would leave a single one beside a gap.
+  const isWide = (i: number) => i === 0 && screens.length !== 2;
   const testimonial = testimonials.find((t) => t.id === project.testimonialId);
 
   return (
@@ -82,14 +84,14 @@ export default async function CaseStudyPage({ params }: Props) {
             {project.note && <p className="reveal mt-3 text-muted">{project.note}</p>}
             <div className="mt-8 grid gap-x-8 gap-y-12 lg:mt-12 lg:grid-cols-2">
               {screens.map((screen, i) => (
-                <figure key={screen.src} className={`reveal ${i === 0 ? "lg:col-span-2" : ""}`}>
+                <figure key={screen.src} className={`reveal ${isWide(i) ? "lg:col-span-2" : ""}`}>
                   <div
-                    className={`overflow-hidden rounded-card ${i === 0 ? "p-4 sm:p-10 lg:px-24 lg:py-16" : "p-4 sm:p-8"}`}
+                    className={`overflow-hidden rounded-card ${isWide(i) ? "p-4 sm:p-10 lg:px-24 lg:py-16" : "p-4 sm:p-8"}`}
                     style={{ backgroundColor: project.color }}
                   >
                     <BrowserFrame
                       screen={screen}
-                      sizes={i === 0 ? "(min-width: 1280px) 990px, 90vw" : "(min-width: 1024px) 520px, 90vw"}
+                      sizes={isWide(i) ? "(min-width: 1280px) 990px, 90vw" : "(min-width: 1024px) 520px, 90vw"}
                     />
                   </div>
                   <figcaption className="mt-4 text-[0.9375rem] text-muted">{screen.caption}</figcaption>

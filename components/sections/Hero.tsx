@@ -60,9 +60,7 @@ export default function Hero() {
       <div className="shell grid items-center gap-14 pb-20 pt-32 lg:min-h-[min(100svh,56rem)] lg:grid-cols-[1.15fr_1fr] lg:gap-10 lg:pb-16 lg:pt-28">
         <div>
           <h1 className="enter text-display">
-            Better technology.
-            <br />
-            Greater possibilities.
+            We build the software your business runs on.
           </h1>
           <p
             className="enter mt-7 max-w-xl text-lead text-white/75"

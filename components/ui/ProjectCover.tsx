@@ -1,6 +1,6 @@
 import { ViewTransition } from "react";
 import Image from "next/image";
-import { Bike, FileText, GraduationCap, Store } from "lucide-react";
+import { FileText } from "lucide-react";
 import type { Project, Screen } from "@/lib/data";
 
 export function BrowserFrame({ screen, sizes, eager = false }: { screen: Screen; sizes: string; eager?: boolean }) {
@@ -56,33 +56,6 @@ function CommandDiagram() {
   );
 }
 
-/** An order moving from vendor to rider to customer. */
-function DeliveryDiagram() {
-  const stops = [
-    { icon: Store, label: "Vendor" },
-    { icon: Bike, label: "Rider" },
-    { icon: GraduationCap, label: "Customer" },
-  ];
-  return (
-    <div className="flex w-full max-w-lg flex-col items-center gap-9 px-5 text-white sm:gap-12">
-      <p className="font-heading text-4xl font-black tracking-tight sm:text-5xl">VamoovGo</p>
-      <div className="relative grid w-full grid-cols-3">
-        <svg viewBox="0 0 300 4" preserveAspectRatio="none" className="absolute inset-x-[16%] top-8 h-1 w-[68%] sm:top-10" aria-hidden="true">
-          <path d="M0 2H300" stroke="#fff" strokeWidth="2" className="flow-line" />
-        </svg>
-        {stops.map(({ icon: Icon, label }) => (
-          <div key={label} className="relative flex flex-col items-center gap-3">
-            <span className="flex size-16 items-center justify-center rounded-2xl bg-white text-violet sm:size-20">
-              <Icon className="size-7 sm:size-9" strokeWidth={1.6} aria-hidden="true" />
-            </span>
-            <span className="text-sm font-semibold">{label}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 export default function ProjectCover({
   project,
   className = "",
@@ -110,7 +83,7 @@ export default function ProjectCover({
           </div>
         ) : (
           <div className="flex h-full items-center justify-center">
-            {project.diagram === "command" ? <CommandDiagram /> : <DeliveryDiagram />}
+            {project.diagram === "command" && <CommandDiagram />}
           </div>
         )}
       </div>
